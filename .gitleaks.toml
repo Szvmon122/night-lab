@@ -1,0 +1,43 @@
+# Konfiguracja gitleaks — skanuje commity i staged changes pod kątem sekretów.
+# Użycie (zainstaluj gitleaks, np. `paru -S gitleaks` lub https://github.com/gitleaks/gitleaks):
+#   gitleaks detect --config .gitleaks.toml --redact
+#   gitleaks protect --config .gitleaks.toml --redact --staged
+#
+# Aktywuje się jako pre-commit hook po `git init` w night-lab (instrukcja niżej).
+
+title = "night-lab"
+
+[extend]
+# Bazujemy na defaultach gitleaks (haseł, kluczy AWS/GCP, tokenów itd.)
+useDefault = true
+
+[[rules]]
+id = "db-pass-env"
+description = "Hasło do bazy operacyjnej (DB_*_PASS=...)"
+regex = '''(?i)DB_[A-Z0-9_]+_PASS\s*=\s*["']?[^"'\s]{3,}'''
+keywords = ["DB_", "PASS"]
+
+[[rules]]
+id = "env-like-secret"
+description = "Zmienne w stylu .env z wartością niepustą"
+regex = '''(?i)^(PASSWORD|PASSWD|PASS|SECRET|TOKEN|API_KEY|APIKEY)\s*=\s*["']?[^"'\s]{6,}'''
+keywords = ["PASSWORD", "SECRET", "TOKEN"]
+
+[allowlist]
+description = "Pliki przykładowe i dokumentacja"
+paths = [
+  '''(?i)\.env\.example$''',
+  '''(?i)README\.md$''',
+  '''(?i)CLAUDE\.md$''',
+  '''_templates/''',
+]
+
+# Pre-commit hook (po `git init`):
+#   cat > .git/hooks/pre-commit <<'EOF'
+#   #!/usr/bin/env bash
+#   gitleaks protect --config .gitleaks.toml --redact --staged --no-banner || {
+#     echo "gitleaks: wykryto sekret w staged changes. Przerwano commit."
+#     exit 1
+#   }
+#   EOF
+#   chmod +x .git/hooks/pre-commit

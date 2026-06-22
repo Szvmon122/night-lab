@@ -1,0 +1,30 @@
+# Przykładowa konfiguracja źródeł danych.
+# Skopiuj do `datasources.yml` i dostosuj.
+#
+# Hasła NIE są w tym pliku — trzymane są w `~/.night-lab/secrets/.env`
+# i ładowane przez `07_scripts/secret_store.py`. Tutaj wskazujesz tylko
+# nazwę zmiennej środowiskowej (`secret_env`).
+
+sources:
+  demo_pg:
+    kind: postgres
+    host: localhost
+    port: 5432
+    database: demo
+    user: demo_ro
+    secret_env: DB_DEMO_PASS        # wartość w ~/.night-lab/secrets/.env
+    role: read-only
+    statement_timeout_ms: 30000
+    default_row_limit: 10000
+    docs:
+      path: ~/notes/03_wiki/domains/demo-schema.md
+      tag: demo
+
+  demo_sqlite:
+    kind: sqlite
+    path: ~/notes/06_data/demo.sqlite
+    role: read-only
+    default_row_limit: 10000
+
+# Polityka: każde źródło musi mieć `role: read-only`. `db_client.py`
+# odrzuca cokolwiek innego niż SELECT/WITH niezależnie od konfiguracji.

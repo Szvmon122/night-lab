@@ -20,28 +20,28 @@ Filozofia:
 ```mermaid
 flowchart TB
   subgraph Trigger
-    CRON[cron 02/04/06]
-    TG[Telegram bot - mobilny trigger]
-    CLI[bash run_task.sh - manual]
+    CRON["cron 02/04/06"]
+    TG["Telegram bot — mobilny trigger"]
+    CLI["bash run_task.sh — manual"]
   end
 
-  subgraph Engine[~/src/night-lab/]
-    WORKER[worker.py - lock + scheduler]
-    RUNNER[run_task.sh - claude -p]
-    BACKLOG[(01_backlog/ - TASK-NNN-*.md)]
-    SCRIPTS[07_scripts/<br/>secret_store, db_client,<br/>task_runner, sync_backlog]
+  subgraph Engine ["~/src/night-lab/"]
+    WORKER["worker.py — lock + scheduler"]
+    RUNNER["run_task.sh — claude -p"]
+    BACKLOG[("01_backlog/<br/>TASK-NNN-*.md")]
+    SCRIPTS["07_scripts/<br/>secret_store, db_client,<br/>task_runner, sync_backlog"]
   end
 
   subgraph Runtime
-    CLAUDE[Claude Code headless]
-    WORKSPACE[/tmp/night-lab/TASK-NNN/<br/>ephemeral pull + log]
-    DB[(read-only DB<br/>SELECT only, LIMIT, timeout)]
+    CLAUDE["Claude Code headless"]
+    WORKSPACE["/tmp/night-lab/TASK-NNN/<br/>ephemeral pull + log"]
+    DB[("read-only DB<br/>SELECT only, LIMIT, timeout")]
   end
 
-  subgraph Output[~/notes/]
-    RUNS[02_runs/track/data/TASK/<br/>REPORT.md + deep_analysis.md + visuals/]
-    DIGEST[05_digest/track/data/HHMM-TASK.md]
-    WIKI[03_wiki/concepts/]
+  subgraph Output ["~/notes/"]
+    RUNS["02_runs/track/data/TASK/<br/>REPORT.md + deep_analysis.md + visuals/"]
+    DIGEST["05_digest/track/data/HHMM-TASK.md"]
+    WIKI["03_wiki/concepts/"]
   end
 
   CRON --> WORKER
@@ -56,7 +56,7 @@ flowchart TB
   CLAUDE --> RUNS
   CLAUDE --> DIGEST
   CLAUDE --> WIKI
-  WORKSPACE -. cleanup finally .-> X[/dev/null]
+  WORKSPACE -. "cleanup finally" .-> CLEANUP["/dev/null"]
 ```
 
 Najważniejsze komponenty:

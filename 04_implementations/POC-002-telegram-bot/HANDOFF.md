@@ -5,11 +5,9 @@
 ## Stan
 
 - `bot.py` — handler `/start /help /list /run /status /log /cancel`, polling, whitelist chat_id z `TG_ALLOWED_CHAT_IDS`.
-- Reuse `runner.py` + `backlog.py` z POC-001-ui przez `sys.path` (LAB_ROOT/04_implementations/POC-001-ui).
+- Lokalne `lib/` (`backlog`, `runner`, `paths`) — standalone, nie wymaga innych POC-ów.
 - Token i whitelist czytane z `~/.night-lab/secrets/.env` przez `secret_store`.
 - Brak persystentnego procesu — w README pokazany szablon systemd user service.
-
-> Uwaga: w tej publicznej wersji repo nie ma POC-001-ui (oddzielny prototyp UI). Aby `bot.py` zadziałał end-to-end musisz dostarczyć moduły `lib.backlog`, `lib.runner` i `lib.paths` (alternatywnie zaimplementować je w oparciu o `07_scripts/worker.py` + pidfile w `WORKSPACE_ROOT`).
 
 ## Co użytkownik musi zrobić (one-time)
 
@@ -44,7 +42,7 @@
 
 ## Zależności architektoniczne
 
-- `lib.runner.start()` z POC-001-ui — jeśli zmienia się kontrakt (np. dodanie wymaganego argumentu), bot pada przy `/run`.
+- `lib.runner.start()` — kontrakt podpięty do `07_scripts/run_task.sh`. Jeśli skrypt zmieni sygnaturę, bot pada przy `/run`.
 - `lib.backlog.list_tasks()` — to samo dla `/list`.
 - `WORKSPACE_ROOT = /tmp/night-lab` (z `lib.paths`) — jeśli kiedyś zmieni się ścieżka, oba POC-i przejdą razem.
 - `secret_store.SECRETS_DIR = ~/.night-lab/secrets/` — wspólna polityka sekretów z resztą projektu.

@@ -3,9 +3,11 @@ id: TASK-001
 title: Przykładowy TASK — pull, analiza, raport
 track: example-track
 priority: now
-status: backlog
+status: done
 mode: background
 created: 2026-01-01
+completed: 2026-01-01
+report: 02_runs/example-track/2026-01-01/TASK-001/REPORT.md
 tags: [example, scaffold]
 ---
 

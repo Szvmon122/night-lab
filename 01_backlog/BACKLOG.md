@@ -14,6 +14,7 @@
 <!-- AUTO:done:start -->
 | ID | Tytuł | Track | Completed | Raport |
 |---|---|---|---|---|
+| TASK-001 | Przykładowy TASK — pull, analiza, raport | example-track | 2026-01-01 | [REPORT](../02_runs/example-track/2026-01-01/TASK-001/REPORT.md) |
 <!-- AUTO:done:end -->
 
 ## Zablokowane / Porzucone

@@ -86,14 +86,18 @@ Najważniejsze komponenty:
     REPORT.md
     deep_analysis.md
     data_manifest.md
+    decisions.md
     visuals/
   03_wiki/concepts/
+  03_wiki/glossary.md
   05_digest/<track>/<data>/<HHMM>-<TASK>.md
 
 ~/.night-lab/secrets/.env    ← chmod 600, folder chmod 700; jedyne źródło sekretów
 ```
 
-Dwie lokalizacje są celowo rozdzielone: kod żyje lokalnie (może być pod git-em), wiki/raporty w osobnym vaulcie markdown (np. synchronizowanym przez Nextcloud/Syncthing/iCloud).
+W normalnym użyciu te dwie lokalizacje są rozdzielone: kod żyje pod git-em w `~/src/night-lab/`, wiki/raporty w osobnym vaulcie markdown (np. synchronizowanym przez Nextcloud/Syncthing/iCloud), żeby commit do publicznego repo nigdy nie wciągał runtime outputu.
+
+**W tym repo** trzymam `02_runs/`, `03_wiki/`, `05_digest/` razem ze silnikiem — dla kompletności showcase'u. Konkretnie: jest jeden przykładowy run end-to-end ([TASK-001](01_backlog/tasks/TASK-001-example-pull-and-report.md) → [REPORT](02_runs/example-track/2026-01-01/TASK-001/REPORT.md) → [koncepcja w wiki](03_wiki/concepts/event-volume-baseline.md) → [digest](05_digest/example-track/2026-01-01/0214-TASK-001.md)), żeby było widać jak wygląda cały cykl pracy agenta.
 
 ## Bezpieczeństwo sekretów
 
